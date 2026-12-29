@@ -634,6 +634,36 @@ body.screen .kgrid .katt .kac b{font-size:17px}
 body.screen .kpi{margin-top:10px}
 body.screen .ktile .kv b{font-size:56px}body.screen .ktile .kl{font-size:18px}body.screen .ktile .kn{font-size:16px}
 body.screen .kp h3{font-size:21px}body.screen .krow{font-size:16px}body.screen .kac b{font-size:18px}
+@media (min-width:1101px){
+body.kfit .kpi{gap:10px;margin-top:10px}
+body.kfit .khead{padding:8px 14px}body.kfit .khead h2{font-size:20px}body.kfit .khead p{font-size:12.5px}
+body.kfit .kseg{padding:3px}body.kfit .kseg button{padding:5px 12px}body.kfit .kbtn{padding:6px 12px}
+body.kfit .ktiles{gap:10px}
+body.kfit .ktile{padding:10px 16px;gap:2px;border-radius:14px}
+body.kfit .ktile .kl{font-size:14px}body.kfit .ktile .kv b{font-size:32px}body.kfit .ktile .kn{font-size:12.5px}
+body.kfit .kgrid{gap:10px}
+body.kfit .kgrid .kp{padding:12px 14px;border-radius:14px}
+body.kfit .kgrid .katt .kac{padding:8px 12px;gap:4px}body.kfit .kgrid .katt .kac b{font-size:14.5px}
+body.kfit .kst{padding:8px 12px;gap:2px}body.kfit .kst span b{font-size:22px}
+body.kfit .ktrend{min-height:80px}
+body.kfit .kcapw{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:2px;padding:10px 14px;border-radius:14px}
+body.kfit .kcapw>:not(.krow){grid-column:1/-1}body.kfit .kcapw .kai{padding:6px 12px;font-size:13px}
+body.kfix .kgrid .katt .kattl{align-content:start;grid-auto-rows:max-content}body.kfix .kgrid .katt .kac{flex:none;min-height:max-content}body.kfix #kStages .kst{flex:none}
+body.kfit .kcapw button.krow{grid-template-columns:minmax(100px,160px) 1fr 50px 60px;padding:2px 6px}
+body.kfix .kpi{overflow:hidden}
+body.kfix .kgrid{flex:1 1 0;min-height:0}
+body.kfix .kgrid .kp{min-height:0;overflow:hidden}
+body.kfix .kgrid .katt .kattl{max-height:none;flex:1;min-height:0}
+body.kfix #kStages{overflow-y:auto}
+body.kfix .kcapw{flex:none;max-height:30vh;overflow-y:auto}
+}
+@media (min-width:1101px) and (max-height:860px){
+body.kfit .khead p{display:none}body.kfit .khead{padding:6px 12px}
+body.kfit .ktile .kv b{font-size:26px}body.kfit .ktile{padding:8px 14px}
+body.kfit .kcapw .kidle{display:none}body.kfix .kcapw{max-height:24vh}
+body.kfit .kp h3{font-size:15px}body.kfit .kgrid .kp{gap:6px;padding:10px 12px}
+body.kfit .kst span b{font-size:18px}body.kfit .kst{padding:6px 10px}
+}
 @media (max-width:1100px){.kgrid{grid-template-columns:1fr 1fr}.kgrid .kp:first-child{grid-column:1/-1}.kattl{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.ktiles{grid-template-columns:1fr 1fr;gap:10px}.ktile{padding:14px}.ktile .kv b{font-size:32px}.kgrid{grid-template-columns:1fr}.kattl{grid-template-columns:1fr}.khead h2{font-size:20px}}
 /* المربع المكبر */
@@ -1903,7 +1933,7 @@ function exbReset(msg){try{localStorage.removeItem('exb')}catch(e){}location.has
     KVIEW=v==='kpi'?'kpi':'board';try{localStorage.setItem('exbView',KVIEW)}catch(e){}
     document.body.classList.toggle('kpiview',KVIEW==='kpi');$('kpi').hidden=KVIEW!=='kpi';
     [].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.v===KVIEW))});
-    if(KVIEW==='kpi') renderKpi(); else {render();fitCols&&fitCols()}
+    if(KVIEW==='kpi') renderKpi(); else {fitKpi();render();fitCols&&fitCols()}
   }
   [].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.onclick=function(){setView(b.dataset.v)}});
   [].forEach.call(document.querySelectorAll('[data-per]'),function(b){b.onclick=function(){KPER=b.dataset.per;try{localStorage.setItem('exbPer',KPER)}catch(e){}renderKpi()}});
@@ -1941,11 +1971,11 @@ function exbReset(msg){try{localStorage.removeItem('exb')}catch(e){}location.has
     // يحتاج انتباه
     var A=STATS.attention.map(function(a){var x=kTask(a.id);return x?{x:x,why:a.why}:null}).filter(Boolean);
     $('kAtt').innerHTML='<h3>يحتاج انتباه</h3>'+(A.length?'<div class="kattl">'+A.map(function(a){return '<button type="button" class="kac" data-kd="'+esc(a.x.id)+'"><b>'+esc(a.x.title)+'</b><span>'+esc(a.x.assignee||'—')+'<em class="ktag t-late">'+esc(a.why)+'</em></span></button>'}).join('')+'</div>':'<p class="kempty">ما فيه شي يحتاج انتباه الحين.</p>');
-    if(document.body.classList.contains('screen')) fitKpi();
+    fitKpi();
   }
   (function(){var on=false;function f(){var y=window.scrollY,v=on?y>20:y>90;if(v!==on){on=v;document.body.classList.toggle('mscroll',v)}}window.addEventListener('scroll',f,{passive:true})})();
-  function fitKpi(){var k=$('kpi');k.style.height='';var h=innerHeight-k.getBoundingClientRect().top-14;if(h>500){k.style.height=h+'px';k.style.overflowY='auto';k.querySelector('.kgrid').style.flex='1 0 auto'}}
-  window.addEventListener('resize',function(){if(KVIEW==='kpi'&&document.body.classList.contains('screen'))fitKpi()});
+  function fitKpi(){var k=$('kpi'),b=document.body;k.style.height='';k.style.overflowY='';k.querySelector('.kgrid').style.flex='';var on=KVIEW==='kpi'&&innerWidth>1100;b.classList.toggle('kfit',on);b.classList.remove('kfix');if(!on)return;if(!b.classList.contains('screen'))window.scrollTo(0,0);var h=innerHeight-k.getBoundingClientRect().top-12;if(h>=460){k.style.height=h+'px';b.classList.add('kfix')}}
+  window.addEventListener('resize',function(){fitKpi()});
 
   // ----- المربع المكبر -----
   function kOpen(title,sub,html,back){$('kxTitle').textContent=title;$('kxSub').textContent=sub||'';$('kxBody').innerHTML=html;$('kxBack').hidden=!back;$('kx').hidden=false;$('kxClose').focus();$('kxBody').scrollTop=0}
