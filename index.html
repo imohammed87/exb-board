@@ -863,6 +863,25 @@ body.xd .arch-head p{color:var(--muted)}
 body.xd .toast{background:var(--xd-btn);color:var(--xd-btn-ink)}
 body.xd .veil .vbox{color:var(--soft)}
 body.xd .veil .vbox button{background:var(--xd-btn);color:var(--xd-btn-ink);border:0}
+
+/* شريط أصغر في اللاب توب (طلب محمد) */
+@media (min-width:701px){
+body:not(.screen) .topbar{padding:10px 16px 10px;gap:10px}
+body:not(.screen) .brandrow{gap:12px}
+body:not(.screen) .brand{height:58px;padding:6px 10px;border-radius:14px}
+body:not(.screen) h1{font-size:24px}
+body:not(.screen) h1::after{width:60px;height:4px;margin-top:6px}
+body:not(.screen) .sub{font-size:12.5px;margin-top:4px}
+body:not(.screen) .stat{padding:5px 12px;gap:8px;border-radius:12px}
+body:not(.screen) .stat i{width:24px;height:24px;border-radius:8px}
+body:not(.screen) .stat b{font-size:20px}
+body:not(.screen) .stat span{font-size:12.5px}
+body:not(.screen) .privbtn{height:42px;width:42px}
+body:not(.screen) .tools{gap:8px}
+body:not(.screen) .tools input,body:not(.screen) .tools select{height:38px;font-size:14px;border-radius:12px}
+body:not(.screen) .tools .fab,body:not(.screen) .sbtn-ic{width:38px;height:38px;border-radius:12px}
+body:not(.screen) .tools .ghost,body:not(.screen) .tools .chip{min-height:38px}
+}
 </style>
 </head>
 <body>
