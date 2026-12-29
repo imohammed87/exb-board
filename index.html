@@ -610,6 +610,22 @@ button.krow{display:grid;grid-template-columns:minmax(96px,150px) 1fr 52px 58px;
 .kst span{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.kst span b{font-size:28px}.kst small{font-weight:600}
 .katt{background:rgba(40,14,24,.8);border-color:rgba(255,138,128,.28)}
 .kattl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kgrid .katt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kgrid .katt .kattl{grid-template-columns:1fr;gap:8px;overflow-y:auto;max-height:430px;padding-inline-end:2px}
+.kgrid .katt .kac{min-height:0;padding:11px 14px;gap:6px}
+.kgrid .katt .kac b{font-size:15px;line-height:1.45}
+body.screen .kgrid .katt .kac b{font-size:17px}
+.kcapw button.krow{grid-template-columns:minmax(120px,200px) 1fr 60px 70px}
+/* الجوال: الشريط العلوي ثابت، ويصغر أثناء التمرير (يبقى الأرقام وزر اللوحة/المؤشرات) */
+@media (max-width:700px){
+  body:not(.screen){overflow-x:clip!important;overflow-y:visible!important}
+  body:not(.screen) .topbar{position:sticky;top:0;z-index:30}
+  body.mscroll:not(.screen) .topbar .brandrow,body.mscroll:not(.screen) .topbar .privbtn,body.mscroll:not(.screen) .topbar .stat.who,body.mscroll:not(.screen) .topbar .tools{display:none!important}
+  body.mscroll:not(.screen) .topbar{padding-top:8px;padding-bottom:8px;gap:8px}
+  body.xd:not(.screen) .topbar::before{background:var(--sky1)!important;opacity:.97}
+  body.mscroll:not(.screen) .topbar .stat{padding-top:6px;padding-bottom:6px}
+  body.mscroll:not(.screen) .topbar .vseg button{padding-top:8px;padding-bottom:8px}
+}
 .kac{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:right;padding:14px 16px;border-radius:14px;border:0;background:#fff;color:#1B2747;min-height:84px}
 .kac b{font-size:16px}.kac em{font-style:normal}.kac span{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#5A6580}
 .ktag{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -966,11 +982,11 @@ body.xd .veil .vbox button{background:var(--xd-btn);color:var(--xd-btn-ink);bord
     </div>
     <div class="ktiles" id="kTiles"></div>
     <div class="kgrid">
-      <section class="kp" id="kCap"></section>
+      <section class="kp katt" id="kAtt"></section>
       <section class="kp" id="kTrend"></section>
       <section class="kp" id="kStages"></section>
     </div>
-    <section class="kp katt" id="kAtt"></section>
+    <section class="kp kcapw" id="kCap"></section>
   </section>
   <div class="board" id="board"><div class="cols" id="cols"></div></div>
 
@@ -1927,6 +1943,7 @@ function exbReset(msg){try{localStorage.removeItem('exb')}catch(e){}location.has
     $('kAtt').innerHTML='<h3>يحتاج انتباه</h3>'+(A.length?'<div class="kattl">'+A.map(function(a){return '<button type="button" class="kac" data-kd="'+esc(a.x.id)+'"><b>'+esc(a.x.title)+'</b><span>'+esc(a.x.assignee||'—')+'<em class="ktag t-late">'+esc(a.why)+'</em></span></button>'}).join('')+'</div>':'<p class="kempty">ما فيه شي يحتاج انتباه الحين.</p>');
     if(document.body.classList.contains('screen')) fitKpi();
   }
+  (function(){var on=false;function f(){var y=window.scrollY,v=on?y>20:y>90;if(v!==on){on=v;document.body.classList.toggle('mscroll',v)}}window.addEventListener('scroll',f,{passive:true})})();
   function fitKpi(){var k=$('kpi');k.style.height='';var h=innerHeight-k.getBoundingClientRect().top-14;if(h>500){k.style.height=h+'px';k.style.overflowY='auto';k.querySelector('.kgrid').style.flex='1 0 auto'}}
   window.addEventListener('resize',function(){if(KVIEW==='kpi'&&document.body.classList.contains('screen'))fitKpi()});
 
