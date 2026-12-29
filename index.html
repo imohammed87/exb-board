@@ -590,7 +590,8 @@ body.kpiview .tools,body.kpiview #board,body.kpiview #archive,body.kpiview #fbar
 .ktile .kv{display:flex;align-items:baseline;gap:8px}.ktile .kv b{font-size:44px;line-height:1.05}.ktile .kv span{color:var(--soft)}
 .ktile .kn{font-size:13.5px;font-weight:600;color:var(--soft)}
 .up{color:#5EEAD4!important}.dn{color:var(--danger)!important}
-.kgrid{display:grid;grid-template-columns:1.45fr .95fr 1.15fr;gap:14px}
+.kcol{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}body.kfit .kcol{gap:10px}
+.kgrid{display:grid;grid-template-columns:1.3fr .9fr 1.4fr;gap:14px}
 .kp{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:18px;background:rgba(10,14,34,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-line);min-width:0}
 .kp h3{margin:0;font-size:17px}.kp .kph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .klg{display:flex;gap:10px;font-size:12px;color:var(--soft)}.klg span{display:flex;align-items:center;gap:5px}.klg i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -642,29 +643,24 @@ body.kfit .ktiles{gap:10px}
 body.kfit .ktile{padding:10px 16px;gap:2px;border-radius:14px}
 body.kfit .ktile .kl{font-size:14px}body.kfit .ktile .kv b{font-size:32px}body.kfit .ktile .kn{font-size:12.5px}
 body.kfit .kgrid{gap:10px}
-body.kfit .kgrid .kp{padding:12px 14px;border-radius:14px}
-body.kfit .kgrid .katt .kac{padding:8px 12px;gap:4px}body.kfit .kgrid .katt .kac b{font-size:14.5px}
-body.kfit .kst{padding:8px 12px;gap:2px}body.kfit .kst span b{font-size:22px}
+
 body.kfit .ktrend{min-height:80px}
-body.kfit .kcapw{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:2px;padding:10px 14px;border-radius:14px}
-body.kfit .kcapw>:not(.krow){grid-column:1/-1}body.kfit .kcapw .kai{padding:6px 12px;font-size:13px}
+body.kfit .kcapw{padding:10px 14px;gap:4px}body.kfit .kcapw .kai{padding:6px 12px;font-size:13px}
 body.kfix .kgrid .katt .kattl{align-content:start;grid-auto-rows:max-content}body.kfix .kgrid .katt .kac{flex:none;min-height:max-content}body.kfix #kStages .kst{flex:none}
 body.kfit .kcapw button.krow{grid-template-columns:minmax(100px,160px) 1fr 50px 60px;padding:2px 6px}
 body.kfix .kpi{overflow:hidden}
-body.kfix .kgrid{flex:1 1 0;min-height:0}
+body.kfix .kgrid{flex:1 1 0;min-height:0}body.kfix .kcol>#kTrend{flex:1 1 0;min-height:150px}
 body.kfix .kgrid .kp{min-height:0;overflow:hidden}
 body.kfix .kgrid .katt .kattl{max-height:none;flex:1;min-height:0}
 body.kfix #kStages{overflow-y:auto}
-body.kfix .kcapw{flex:none;max-height:30vh;overflow-y:auto}
+body.kfix .kcapw{flex:0 1 auto;min-height:0;overflow-y:auto}
 }
 @media (min-width:1101px) and (max-height:860px){
 body.kfit .khead p{display:none}body.kfit .khead{padding:6px 12px}
 body.kfit .ktile .kv b{font-size:26px}body.kfit .ktile{padding:8px 14px}
-body.kfit .kcapw .kidle{display:none}body.kfix .kcapw{max-height:24vh}
-body.kfit .kp h3{font-size:15px}body.kfit .kgrid .kp{gap:6px;padding:10px 12px}
-body.kfit .kst span b{font-size:18px}body.kfit .kst{padding:6px 10px}
+body.kfit .kcapw .kidle{display:none}
 }
-@media (max-width:1100px){.kgrid{grid-template-columns:1fr 1fr}.kgrid .kp:first-child{grid-column:1/-1}.kattl{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.kcol{display:contents}.kgrid{grid-template-columns:1fr 1fr}.kgrid .kp:first-child{grid-column:1/-1}.kattl{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.ktiles{grid-template-columns:1fr 1fr;gap:10px}.ktile{padding:14px}.ktile .kv b{font-size:32px}.kgrid{grid-template-columns:1fr}.kattl{grid-template-columns:1fr}.khead h2{font-size:20px}}
 /* المربع المكبر */
 .kx .dcard{width:min(1180px,94vw);max-height:90vh;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:#F6F7FB}
@@ -1014,9 +1010,11 @@ body.xd .veil .vbox button{background:var(--xd-btn);color:var(--xd-btn-ink);bord
     <div class="kgrid">
       <section class="kp katt" id="kAtt"></section>
       <section class="kp" id="kStages"></section>
-      <section class="kp" id="kTrend"></section>
+      <div class="kcol">
+        <section class="kp" id="kTrend"></section>
+        <section class="kp kcapw" id="kCap"></section>
+      </div>
     </div>
-    <section class="kp kcapw" id="kCap"></section>
   </section>
   <div class="board" id="board"><div class="cols" id="cols"></div></div>
 
