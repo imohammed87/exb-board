@@ -1,7 +1,7 @@
 {
-  "name": "ExB · لوحة المهام التنفيذية",
+  "name": "قطاع الجهات التشريعية الصحية",
   "short_name": "ExB",
-  "description": "لوحة المهام التنفيذية",
+  "description": "لوحة متابعة تنفيذية — قطاع الجهات التشريعية الصحية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,8 +11,21 @@
   "background_color": "#101628",
   "theme_color": "#101628",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ExB</title>
+<title>قطاع الجهات التشريعية الصحية</title>
 <meta name="theme-color" content="#F5F6F8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -906,7 +906,7 @@ body:not(.screen) .tools .ghost,body:not(.screen) .tools .chip{min-height:38px}
     <div class="brandrow">
       <div class="brand"><img alt="ExB" src="icon-192.png"></div>
       <div>
-        <h1>لوحة المهام التنفيذية</h1>
+        <h1>قطاع الجهات التشريعية الصحية</h1>
         <p class="sub"><span class="live" id="live"><i></i><span id="liveText">جارٍ التحميل</span></span><span class="clock" id="clock"></span></p>
       </div>
     </div>
@@ -1002,7 +1002,7 @@ body:not(.screen) .tools .ghost,body:not(.screen) .tools .chip{min-height:38px}
     <div class="field"><label for="fDue">موعد التسليم</label><input id="fDue" type="date"></div>
     <div class="field"><label for="fSrc">وصل عن طريق</label><select id="fSrc"><option>بريد</option><option>واتساب</option><option>اتصال</option><option>اجتماع</option><option>شفهي</option></select></div>
     <div class="field"><label for="fPri">درجة الأهمية</label><select id="fPri"><option value="critical">هام / عاجل جدًا</option><option value="important">هام / عاجل</option><option value="high">عاجل</option><option value="normal" selected>متوسط</option><option value="low">منخفض</option></select></div>
-    <div class="field"><label for="fStage">المرحلة</label><select id="fStage"><option value="backlog">الوارد</option><option value="new">المطلوب</option><option value="doing">قيد التنفيذ</option><option value="review">قيد المراجعة</option></select></div>
+    <div class="field"><label for="fStage">المرحلة</label><select id="fStage"><option value="backlog">الوارد</option><option value="new">المطلوب</option><option value="doing">قيد التنفيذ</option></select></div>
     <div class="field full"><label for="fNotes">ملاحظات</label><textarea id="fNotes" placeholder="تفاصيل المهمة، مع من أتابع، ما المطلوب للإنجاز"></textarea></div>
     <div class="field full"><label for="fKw">الكلمات المفتاحية</label><input id="fKw" placeholder="افصل بفاصلة: تقرير، أداء، الربع"></div>
     <div class="field full goalbox" id="fGoalBox" hidden><label for="fGoal">الهدف السنوي المرتبط</label><div class="grow"><select id="fGoal"></select><button type="button" class="ghost" id="fGoalAi">اقترح الهدف</button></div><small id="fGoalWhy"></small></div>
@@ -1075,7 +1075,7 @@ body:not(.screen) .tools .ghost,body:not(.screen) .tools .chip{min-height:38px}
 
 <div class="setup" id="setup" hidden><div class="box">
   <img src="icon-192.png" alt="ExB">
-  <h2>لوحة المهام التنفيذية</h2>
+  <h2>قطاع الجهات التشريعية الصحية</h2>
   <p>الصق <b>رابطك للتعديل</b> (اللي ينتهي بـ <span dir="ltr">?key=</span>) مرة وحدة، وينحفظ في جوالك بس.</p>
   <textarea id="setupUrl" placeholder="https://script.google.com/macros/s/…/exec?key=…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
   <button type="button" id="setupGo">ابدأ</button>
@@ -1136,8 +1136,7 @@ function exbReset(msg){try{localStorage.removeItem('exb')}catch(e){}location.has
   var COLS=[
     {id:'backlog',name:'الوارد',en:'Backlog',next:'جدولة',empty:'أي طلب يوصلك يدخل هنا أولًا'},
     {id:'new',name:'المطلوب',en:'To Do',next:'ابدأ',empty:'لا مهام مجدولة'},
-    {id:'doing',name:'قيد التنفيذ',en:'In Progress',next:'للمراجعة',empty:'لا شيء قيد التنفيذ'},
-    {id:'review',name:'قيد المراجعة',en:'Review',next:'أنجز',empty:'لا مهام بانتظار المراجعة'},
+    {id:'doing',name:'قيد التنفيذ',en:'In Progress',next:'أنجز',empty:'لا شيء قيد التنفيذ'},
     {id:'done',name:'منجز',en:'Done',next:'',empty:'ما أنجز يظهر هنا'}
   ];
   var ORDER=COLS.map(function(c){return c.id});
